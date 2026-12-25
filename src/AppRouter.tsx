@@ -1,7 +1,6 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { Loader2 } from 'lucide-react';
 import App from './App.tsx';
-import PreviewBanner from './PreviewBanner.tsx';
 import { isAdminUploadRoute } from './gallery-upload.ts';
 
 const AdminUploadPage = lazy(() => import('./AdminUploadPage.tsx'));
@@ -26,16 +25,13 @@ export default function AppRouter() {
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
-  return (
-    <>
-      <PreviewBanner />
-      {isAdminUploadRoute(pathname) ? (
-        <Suspense fallback={<RouteLoadingFallback />}>
-          <AdminUploadPage />
-        </Suspense>
-      ) : (
-        <App />
-      )}
-    </>
-  );
+  if (isAdminUploadRoute(pathname)) {
+    return (
+      <Suspense fallback={<RouteLoadingFallback />}>
+        <AdminUploadPage />
+      </Suspense>
+    );
+  }
+
+  return <App />;
 }
